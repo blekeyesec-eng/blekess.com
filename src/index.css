@@ -1,0 +1,12 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --accent: #2563eb; /* Blue 600 */
+  --accent-foreground: #ffffff;
+}
+
+body {
+  background-color: #f8f9fa; /* Match the lightBg in the component */
+}
