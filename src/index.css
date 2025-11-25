@@ -1,0 +1,185 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Rich navy and teal color scheme */
+  --accent: #0d9488;
+  --accent-foreground: #ffffff;
+  --accent-hover: #0f766e;
+  
+  /* Background colors */
+  --bg-primary: #f0f9f8;
+  --bg-secondary: #e6f3f2;
+  --bg-card: #ffffff;
+  
+  /* Text colors */
+  --text-primary: #134e4a;
+  --text-secondary: #4a7c7a;
+  
+  /* Border */
+  --border-color: #99d1cd;
+  
+  font-family: 'DM Sans', system-ui, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  color: var(--text-primary);
+  background-color: var(--bg-primary);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #f0f9f8 0%, #e0f2f1 50%, #f0f9f8 100%);
+  background-attachment: fixed;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-secondary);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--accent);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-hover);
+}
+
+/* Scanner styling overrides */
+#qr-reader {
+  border: none !important;
+  border-radius: 12px !important;
+  overflow: hidden !important;
+  background: var(--bg-card) !important;
+}
+
+#qr-reader video {
+  border-radius: 8px !important;
+}
+
+#qr-reader__scan_region {
+  background: transparent !important;
+}
+
+#qr-reader__dashboard {
+  padding: 16px !important;
+}
+
+#qr-reader__dashboard button {
+  background: var(--accent) !important;
+  color: var(--accent-foreground) !important;
+  border: none !important;
+  border-radius: 8px !important;
+  padding: 10px 20px !important;
+  font-family: 'DM Sans', sans-serif !important;
+  font-weight: 600 !important;
+  cursor: pointer !important;
+  transition: opacity 0.2s !important;
+}
+
+#qr-reader__dashboard button:hover {
+  opacity: 0.9 !important;
+}
+
+#qr-reader__dashboard select {
+  background: var(--bg-secondary) !important;
+  border: 1px solid var(--border-color) !important;
+  border-radius: 8px !important;
+  padding: 8px 12px !important;
+  font-family: 'DM Sans', sans-serif !important;
+  color: var(--text-primary) !important;
+}
+
+/* Monospace for codes */
+.font-mono {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* Smooth transitions */
+* {
+  transition-property: background-color, border-color, color, opacity;
+  transition-duration: 150ms;
+  transition-timing-function: ease-out;
+}
+
+/* Animation for loading spinner */
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin {
+  animation: spin 1s linear infinite;
+}
+
+/* Pulse animation for status indicators */
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.animate-pulse {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* Table hover effect */
+tbody tr {
+  transition: background-color 0.15s ease-out;
+}
+
+/* Button styles */
+button {
+  cursor: pointer;
+  transition: all 0.15s ease-out;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+/* Input focus states */
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--accent) !important;
+  box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.15);
+}
+
+/* Modal backdrop blur */
+.fixed.inset-0.bg-black {
+  backdrop-filter: blur(4px);
+}
+
+/* Card shadow effect */
+.shadow-md {
+  box-shadow: 0 4px 6px -1px rgba(13, 148, 136, 0.1), 0 2px 4px -2px rgba(13, 148, 136, 0.1);
+}
+
+/* Decorative pattern overlay */
+.pattern-overlay {
+  background-image: 
+    radial-gradient(circle at 25% 25%, rgba(13, 148, 136, 0.03) 0%, transparent 50%),
+    radial-gradient(circle at 75% 75%, rgba(13, 148, 136, 0.03) 0%, transparent 50%);
+}
